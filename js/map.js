@@ -1,7 +1,6 @@
 let map;
 let capitalLabelsLayer;
-let capitalLabelsVisible = true;
-
+let capitalLabelsVisible = false;
 export function initialiseMap() {
 
     map = L.map("map", {

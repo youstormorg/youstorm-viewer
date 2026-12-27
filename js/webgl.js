@@ -824,9 +824,9 @@ const windParticleFragmentShaderSource = `
     void main() {
         gl_FragColor =
             vec4(
-                0.90,
-                0.95,
-                1.00,
+                0.0,
+                0.0,
+                0.0,
                 0.95 * vParticleFade
             );
     }
