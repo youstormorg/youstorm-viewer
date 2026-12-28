@@ -1004,6 +1004,109 @@ initialiseForecastSlider(map);
 
 }
 
+
+function updateForecastTimeTicks() {
+
+    const ticksContainer =
+        document.getElementById(
+            "forecastTimeTicks"
+        );
+
+    if (!ticksContainer) return;
+
+    ticksContainer.innerHTML = "";
+
+    const metadata =
+        getTemperatureModel() === "ECMWF"
+            ? getECMWFMetadata()
+            : getTemperatureMetadata();
+
+    if (!metadata || metadata.length < 2) return;
+
+    const isMobile =
+        window.innerWidth <= 600;
+
+    const interval =
+        isMobile ? 12 : 6;
+
+    const lastIndex =
+        metadata.length - 1;
+
+    metadata.forEach((item, index) => {
+
+        const date =
+            new Date(item.valid_time);
+
+        const hour =
+            date.getUTCHours();
+
+        const minute =
+            date.getUTCMinutes();
+
+        if (
+            hour % interval !== 0 ||
+            minute !== 0
+        ) {
+            return;
+        }
+
+        const tick =
+            document.createElement("div");
+
+        tick.className =
+            "forecast-time-tick";
+
+        tick.style.left =
+            `${(index / lastIndex) * 100}%`;
+
+        const mark =
+            document.createElement("span");
+
+        mark.className =
+            "forecast-time-mark";
+
+        const timeLabel =
+            document.createElement("span");
+
+        timeLabel.className =
+            "forecast-time-hour";
+
+        timeLabel.textContent =
+            hour.toString().padStart(2, "0");
+
+        tick.appendChild(mark);
+        tick.appendChild(timeLabel);
+
+        if (hour === 0) {
+
+            const dateLabel =
+                document.createElement("span");
+
+            dateLabel.className =
+                "forecast-time-date";
+
+            dateLabel.textContent =
+                `${date.getUTCDate()} ${
+                    date.toLocaleString(
+                        "en-GB",
+                        { month: "short", timeZone: "UTC" }
+                    )
+                }`;
+
+            tick.appendChild(dateLabel);
+        }
+
+        ticksContainer.appendChild(tick);
+
+    });
+
+}
+
+window.addEventListener(
+    "resize",
+    updateForecastTimeTicks
+);
+
 function initialiseForecastSlider(map) {
 
     const slider =
@@ -1249,6 +1352,7 @@ if (
     slider.dispatchEvent(
         new Event("input")
     );
+    updateForecastTimeTicks();
 }
 
 
@@ -1465,7 +1569,7 @@ document.getElementById(
     `${Number(firstForecastHour)
         .toString()
         .padStart(3, "0")} h`;
-
+    updateForecastTimeTicks();
     });
 
 });
