@@ -24,6 +24,13 @@ export function initialiseMap() {
         }
     ).addTo(map);
 
+        L.control.scale({
+        position: "bottomleft",
+        metric: true,
+        imperial: true,
+        maxWidth: 150
+    }).addTo(map);
+
     addCapitalLabels();
 
     map.on("zoomend", updateZoom);

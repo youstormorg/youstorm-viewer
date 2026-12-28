@@ -286,6 +286,10 @@ display:flex;
     top: 35px;
 }
 
+.leaflet-control-scale {
+    transform: translateY(-40px);
+}
+
 #weatherWebGL {
     position: absolute;
 
